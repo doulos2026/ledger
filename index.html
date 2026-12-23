@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청년교회 회계장부</title>
+<meta name="theme-color" content="#1caf9c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="회계장부">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#f5f6f8}
+  #wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+        font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#139a86}
+  #wait img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent}
+</style>
+</head>
+<body>
+<div id="wait"><img src="icon-192.png" alt=""><div>불러오는 중…</div></div>
+<iframe id="app" title="청년교회 회계장부" allow="clipboard-write"></iframe>
+<script>
+  /* ▼▼▼ 여기에 Apps Script 웹앱 주소(…/exec)를 붙여 넣으십시오 ▼▼▼ */
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbzzQGML34rEfcp5t3bU6RexxCUxZ9Rm57WJpF96-f9Zh7NOZiav2uQppMBbHu5w-zWwFA/exec';
+  /* ▲▲▲ 따옴표(' ')는 지우지 마십시오 ▲▲▲ */
+
+  const f = document.getElementById('app');
+  if (APP_URL.indexOf('https://script.google.com/') === 0) {
+    f.src = APP_URL;
+    f.onload = () => { document.getElementById('wait').style.display = 'none'; };
+  } else {
+    document.querySelector('#wait div').textContent = 'index.html의 APP_URL에 웹앱 주소를 넣어 주십시오.';
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
